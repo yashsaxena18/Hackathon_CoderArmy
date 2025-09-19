@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lecture 6 Notes - HTML Media</title>
+</head>
+<body>
+
+  <h1>Lecture 6: HTML Media</h1>
+
+
+
+  <h2>Video Basics</h2>
+  <p><em>Video Basics:</em> The <code>&lt;video&gt;</code> tag is used to embed video files in a web page. You can control playback using the <code>controls</code> attribute.</p>
+  <video src="rohitbhaiya.mp4" width="320" height="180" controls></video>
+
+
+
+  <h2>Video Attributes</h2>
+  <p><em>Video Attributes:</em> Common attributes include <code>width</code>, <code>height</code> (size), <code>autoplay</code> (start automatically), <code>muted</code> (no sound), <code>loop</code> (repeat), and <code>poster</code> (thumbnail image before play).</p>
+  <video src="rohitbhaiya.mp4" width="320" height="180" autoplay muted loop poster="thumb.jpg" controls></video>
+
+
+  <h2>Audio Basics</h2>
+  <p><em>Audio Basics:</em> The <code>&lt;audio&gt;</code> tag lets you embed sound files. The <code>controls</code> attribute adds play/pause buttons for users.</p>
+  <audio src="song.mp3" controls></audio>
+
+
+
+  <h2>Multi-Format</h2>
+  <p><em>Multi-Format:</em> To ensure videos play in all browsers, provide multiple <code>&lt;source&gt;</code> tags with different formats (like MP4, WebM). The browser picks the first supported format.</p>
+  <video width="320" height="180" controls>
+    <source src="rohitbhaiya.mp4" type="video/mp4">
+    Sorry, browser not supported.
+  </video>
+
+
+
+  <h2>Subtitles / Captions</h2>
+  <p><em>Subtitles / Captions:</em> The <code>&lt;track&gt;</code> tag inside <code>&lt;video&gt;</code> adds subtitles or captions. Useful for accessibility and different languages.<br>
+  Below is an embedded YouTube video with built-in captions/subtitles support.</p>
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/NGYp1zCBthk?si=K4CEyM-pIk-_dDMz" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+
+ 
+  </footer>
+
+    <p><a href="lecture6.html">⬅️ Back To Previous</a></p>
+  <p><a href="thankyou.html">Move To Thank You Page ➡️</a></p>
+
+</body>
+</html>

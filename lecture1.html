@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Lecture 1 — How the Internet Works </title>
+</head>
+<body>
+  <h1>Lecture 1 — How the Internet Works </h1>
+
+  <h2>One-line summary</h2>
+  <p>The Internet is a set of logical solutions (links, switches, routers, addresses, and protocols) that let many computers exchange reliable data globally.</p>
+
+  <h2>Principles </h2>
+  <ol>
+    <li>
+      <strong>Need to share information</strong>
+      <ul>
+        <li>Two computers need data transfer → simplest is physical transfer (USB) — slow, unscalable.</li>
+        <li>Electronic direct link (cable) sends bits: high voltage = 1, low = 0.</li>
+        <li>Result: basic network (direct link between two machines).</li>
+      </ul>
+    </li>
+
+    <li>
+      <strong>Problem of scale</strong>
+      <ul>
+        <li>Connecting every pair directly needs N*(N-1)/2 cables → impossible for large N (e.g., 100 machines = 4950 cables).</li>
+        <li>Solution: central device (Switch). All machines connect to Switch; Switch forwards only to intended recipient.</li>
+        <li>Result: Local Area Network (LAN).</li>
+      </ul>
+    </li>
+
+    <li>
+      <strong>Problem of connecting networks</strong>
+      <ul>
+        <li>Many LANs need to talk → can't wire every machine to every other network.</li>
+        <li>Solution: special device (Router) that connects networks and forwards traffic between them.</li>
+        <li>Result: "Network of networks" = the Internet.</li>
+      </ul>
+    </li>
+
+    <li>
+      <strong>Problem of finding anyone (Addressing)</strong>
+      <ul>
+        <li>Need a universal addressing system so routers know where to send packets → IP Address.</li>
+        <li>Routers forward packets hop-by-hop toward destination using the destination IP.</li>
+      </ul>
+    </li>
+
+    <li>
+      <strong>Problem of reliability & fairness</strong>
+      <ul>
+        <li>Large data must not monopolize links; single-bit errors must not ruin whole file.</li>
+        <li>Solution: Break data into <em>packets</em> (small numbered pieces). Packets travel independently and are reassembled at the receiver.</li>
+        <li>Protocols (TCP/IP) define rules for addressing, sequencing, retransmission, and reassembly.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h2>Packets & Protocols — step-wise</h2>
+  <ol>
+    <li>Sender divides file into many small packets.</li>
+    <li>Each packet contains:
+      <ul>
+        <li>Payload (piece of data)</li>
+        <li>Destination IP</li>
+        <li>Source IP</li>
+        <li>Sequence number (reassembly order)</li>
+      </ul>
+    </li>
+    <li>Packets travel across different routes; receiver checks for missing packets and requests retransmission if needed.</li>
+    <li>Protocol example: TCP/IP — provides reliable, ordered delivery over IP routing.</li>
+  </ol>
+
+  <h2>IP Addressing (IPv4)</h2>
+  <ul>
+    <li>IPv4 = 32-bit number, written as four 8-bit decimal parts (0–255): <code>172.217.16.142</code>.</li>
+    <li>Total possible addresses = <strong>2<sup>32</sup> = 4,294,967,296</strong>.</li>
+    <li>Because of growth of devices, IPv4 address space is scarce — led to public/private addressing and IPv6.</li>
+  </ul>
+
+  <h3>Public vs Private IP (quick)</h3>
+  <ul>
+    <li><strong>Public IP</strong>: Globally unique; assigned by ISP; reachable from the Internet (e.g., home router's public IP).</li>
+    <li><strong>Private IP</strong>: Used inside a local network only; must be unique within that local network but can repeat across different networks.</li>
+  </ul>
+
+  <h3>Common private IP ranges</h3>
+  <ul>
+    <li><strong>10.0.0.0 – 10.255.255.255</strong>: Large private networks (corporate)</li>
+    <li><strong>172.16.0.0 – 172.31.255.255</strong>: Medium-sized private networks</li>
+    <li><strong>192.168.0.0 – 192.168.255.255</strong>: Most home networks (routers use addresses like 192.168.1.1)</li>
+  </ul>
+
+  <h2>IPv6 (why and format)</h2>
+  <ul>
+    <li>IPv6 uses 128-bit addresses to solve IPv4 exhaustion.</li>
+    <li>Total IPv6 addresses = <strong>2<sup>128</sup> = 340282366920938463463374607431768211456</strong> (enormous).</li>
+    <li>Example IPv6 address: <code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code>.</li>
+  </ul>
+
+  <h2>MAC Address (hardware identity)</h2>
+  <ul>
+    <li>MAC = 48-bit hardware identifier burned into NIC (network interface card).</li>
+    <li>Common formats:
+      <pre><code>3C:22:FB:A3:B4:C5  (colon-separated)
+3C-22-FB-A3-B4-C5  (hyphen-separated)
+3c22.fba3.b4c5     (period-separated, used by some gear)</code></pre>
+    </li>
+    <li>MAC identifies a device on a local link; not globally routable like IP.</li>
+  </ul>
+
+  <h3>Find MAC address (commands)</h3>
+  <ul>
+    <li><strong>Windows</strong>: <code>ipconfig /all</code> or <code>getmac</code></li>
+    <li><strong>macOS / Linux</strong>: <code>ifconfig</code> or <code>ip link show</code></li>
+  </ul>
+
+  <h2>Port Numbers (0–65535) — categories</h2>
+  <ul>
+    <li><strong>0 – 1023 (Well-known ports):</strong> Reserved by IANA; requires admin on many OSes. Examples: 80 (HTTP), 443 (HTTPS), 22 (SSH)</li>
+    <li><strong>1024 – 49151 (Registered ports):</strong> Used by specific apps; examples: 3000 (dev servers), 3306 (MySQL), 27017 (MongoDB)</li>
+    <li><strong>49152 – 65535 (Dynamic / Ephemeral):</strong> Assigned temporarily by OS for client-side connections</li>
+  </ul>
+
+  <h2>DNS — step-wise (how domain → IP works)</h2>
+  <ol>
+    <li><strong>Local caches</strong>: Browser → OS → Router. If found, stop — fast response.</li>
+    <li><strong>Recursive resolver</strong>: If not found, OS queries recursive DNS resolver (usually ISP or public like Google/Cloudflare).</li>
+    <li><strong>Hierarchical search</strong>:
+      <ol>
+        <li>Recursive asks Root server for the TLD (e.g., <code>.com</code>) servers.</li>
+        <li>Recursive asks TLD server for the domain's authoritative servers (e.g., <code>ns1.example.com</code>).</li>
+        <li>Recursive asks authoritative server for the final A/AAAA record (IP).</li>
+      </ol>
+    </li>
+    <li><strong>Return & cache</strong>: Resolver returns IP to OS and caches it (TTL) for faster future queries.</li>
+    <li><strong>Final connection</strong>: Browser connects to the returned IP on the chosen port (e.g., 443 for HTTPS).</li>
+  </ol>
+
+  <h3>Useful public DNS servers</h3>
+  <ul>
+    <li>Google DNS: <code>8.8.8.8</code></li>
+    <li>Cloudflare DNS: <code>1.1.1.1</code></li>
+  </ul>
+
+  <h3>Helpful commands</h3>
+  <pre><code>nslookup example.com
+dig example.com
+host example.com</code></pre>
+
+  <h2>Key takeaways (short)</h2>
+  <ul>
+    <li>Internet = many networks connected by routers; addresses + protocols let packets travel reliably.</li>
+    <li>IP = device addressing; MAC = hardware identity on local link; ports = service identifiers on a device.</li>
+    <li>Packets + TCP/IP = reliability and fairness (retransmit, sequencing).</li>
+    <li>IPv6 fixes IPv4 address scarcity with an enormous address space.</li>
+  </ul>
+
+
+  <hr />
+  <p><a href="index.html">⬅️ Back To Previous</a></p>
+  <p><a href="lecture2.html">Move To Next ➡️</a></p>
+
+</body>
+</html>

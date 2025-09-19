@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lecture 5 Notes - Forms in HTML</title>
+</head>
+<body>
+
+  <h1>Lecture 5: Forms in HTML</h1>
+
+  <h2>Why Forms?</h2>
+  <p>Collect info + send to server. Core tag = <b>&lt;form&gt;</b></p>
+
+  <h2>Input Field</h2>
+  <input type="text">
+
+  <h2>Label + id + for</h2>
+  <label for="firstName">First Name:</label>
+  <input type="text" id="firstName" name="firstName">
+
+  <h2>Submit Button</h2>
+  <form>
+    <input type="text" name="firstName">
+    <input type="submit">
+  </form>
+
+  <h2>Radio Buttons</h2>
+  <input type="radio" id="sizeS" name="shirtSize" value="S">
+  <label for="sizeS">Small</label>
+  <input type="radio" id="sizeM" name="shirtSize" value="M">
+  <label for="sizeM">Medium</label>
+
+  <h2>Checkboxes</h2>
+  <input type="checkbox" id="t1" name="toppings" value="cheese">
+  <label for="t1">Cheese</label>
+  <input type="checkbox" id="t2" name="toppings" value="mushroom">
+  <label for="t2">Mushroom</label>
+
+  <h2>Better Button</h2>
+  <button type="submit"><strong>Submit</strong> Order</button>
+
+  <h2>Textarea</h2>
+  <label for="comments">Comments:</label>
+  <textarea id="comments" name="comments" rows="3" cols="30"></textarea>
+
+  <h2>Dropdown</h2>
+  <label for="country">Country:</label>
+  <select id="country" name="country">
+    <option value="">--Select--</option>
+    <option value="in">India</option>
+    <option value="us">USA</option>
+  </select>
+
+  <h2>Special Inputs</h2>
+  <label>Password:</label>
+  <input type="password" name="userPass"><br><br>
+
+  <label>Age (18-99):</label>
+  <input type="number" name="age" min="18" max="99"><br><br>
+
+  <label>Date of Birth:</label>
+  <input type="date" name="dob">
+
+
+
+    <p><a href="lecture5.html">⬅️ Back To Previous</a></p>
+  <p><a href="lecture6.html">Move To Next ➡️</a></p>
+</body>
+</html>
